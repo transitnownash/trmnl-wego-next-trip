@@ -6,6 +6,18 @@
 # vehicle_positions
 %}
 
+{% comment %} The API answers an unknown stop with a JSON 404; anything else without a stop is an outage {% endcomment %}
+{% if stop == blank and status == 404 %}
+  {% assign stop_title = 'Stop Not Found' %}
+  {% assign no_trip_message = 'Check your Stop ID' %}
+{% elsif stop == blank %}
+  {% assign stop_title = 'Service Unavailable' %}
+  {% assign no_trip_message = 'Transit data temporarily unavailable' %}
+{% else %}
+  {% assign stop_title = stop.stop_name %}
+  {% assign no_trip_message = 'No more trips for today' %}
+{% endif %}
+
 {% assign now = 'now' | date: '%s' | plus: trmnl.user.utc_offset %}
 
 {% assign soonest_time_seconds = nil %}

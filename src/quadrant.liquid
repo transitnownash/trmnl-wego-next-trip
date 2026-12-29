@@ -28,7 +28,7 @@
             {% if next_trip %}
               {{ next_trip.trip.trip_headsign | default: 'No destination' }}
             {% else %}
-              No more trips for today
+              {{ no_trip_message }}
             {% endif %}
           </span>
         </div>
@@ -67,5 +67,5 @@
 </div>
 <div class="title_bar">
   <img class="image" src="data:image/svg+xml;base64,{{ bus_svg | base64_encode }}"/>
-  <span class="title">{{ stop.stop_name | default: 'Stop Not Found' }}</span>
+  <span class="title">{{ stop_title }}</span>
 </div>
