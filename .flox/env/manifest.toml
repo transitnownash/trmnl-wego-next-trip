@@ -1,0 +1,9 @@
+schema-version = "1.19.0"
+
+[include]
+environments = [
+    {
+        remote = "stephenyeargin/trmnl-dev-environment"
+    }
+]
+
